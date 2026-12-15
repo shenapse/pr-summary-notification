@@ -1,0 +1,28 @@
+# Posts AI summaries of this repository's own PRs to Discord by calling the
+# reusable workflow. Other repositories use the same file, with `uses:` pointing
+# at shenapse/pr-summary-notification/.github/workflows/pr-summary-discord.yml@<commit SHA>.
+name: PR summary
+
+on:
+  pull_request:
+    # Must cover the events enabled in the `events` input
+    # (add `synchronize` to summarize new pushes; `closed` covers merged/closed).
+    types: [opened, reopened, ready_for_review, closed]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  pr-summary:
+    uses: ./.github/workflows/pr-summary-discord.yml
+    # Optional repository variables; unset variables fall back to the defaults.
+    with:
+      events: ${{ vars.PR_SUMMARY_EVENTS }}
+      model: ${{ vars.PR_SUMMARY_MODEL }}
+      language: ${{ vars.PR_SUMMARY_LANGUAGE }}
+      summary-length: ${{ vars.PR_SUMMARY_LENGTH }}
+    secrets:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

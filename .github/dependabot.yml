@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # Keeps the SHA-pinned tsickert/discord-webhook up to date.
+  # The PR-Agent image digest is updated by hand (see README).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
